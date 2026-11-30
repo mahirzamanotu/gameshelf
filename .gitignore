@@ -1,0 +1,9 @@
+# Dependencies - reinstalled with "npm install"
+node_modules/
+
+# Environment variables - my MongoDB username/password (keep secret!)
+.env
+
+.DS_Store
+Thumbs.db
+.vscode/
