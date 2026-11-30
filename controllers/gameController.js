@@ -7,6 +7,7 @@ const Game = require('../models/Game');
 // Dropdown options pulled straight from the model so they always match
 const options = {
   platforms: Game.schema.path('platform').enumValues,
+  formats: Game.schema.path('format').enumValues,
   conditions: Game.schema.path('condition').enumValues,
   statuses: Game.schema.path('status').enumValues
 };

@@ -20,21 +20,29 @@ const gameSchema = new mongoose.Schema(
       enum: ['Nintendo Switch 2', 'Nintendo Switch', 'PS5', 'PS4', 'Xbox Series X|S', 'Xbox One', 'Other']
     },
 
-    // Physical condition of the copy
+    // Physical copy or digital download
+    format: {
+      type: String,
+      required: true,
+      enum: ['Physical', 'Digital'],
+      default: 'Physical'
+    },
+
+    // Condition of the copy (digital games use "N/A (Digital)")
     condition: {
       type: String,
       required: true,
-      enum: ['New / Sealed', 'Complete in Box', 'Disc / Cart Only', 'Used']
+      enum: ['New / Sealed', 'Complete in Box', 'Disc / Cart Only', 'Used', 'N/A (Digital)']
     },
 
     // How far I am in the game
     status: {
       type: String,
       required: true,
-      enum: ['Backlog', 'Playing', 'Finished']
+      enum: ['Backlog', 'Playing', 'Beaten']
     },
 
-    // How much I paid 
+    // How much I paid (cannot be negative)
     price: {
       type: Number,
       min: 0,

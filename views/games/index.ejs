@@ -5,7 +5,11 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <div>
     <h1 class="fw-bold mb-0">My Collection</h1>
-    <p class="text-muted mb-0"><%= games.length %> game(s) on the shelf</p>
+    <p class="text-muted mb-0">
+      <%= games.length %> game(s) on the shelf ·
+      <%= games.filter(g => (g.format || 'Physical') === 'Physical').length %> physical ·
+      <%= games.filter(g => g.format === 'Digital').length %> digital
+    </p>
   </div>
   <a href="/games/new" class="btn btn-gs">+ Add Game</a>
 </div>
@@ -25,6 +29,7 @@
         <tr>
           <th>Title</th>
           <th>Platform</th>
+          <th>Format</th>
           <th>Condition</th>
           <th>Status</th>
           <th>Price</th>
@@ -36,6 +41,10 @@
           <tr>
             <td class="fw-semibold"><%= game.title %></td>
             <td><span class="badge platform-badge"><%= game.platform %></span></td>
+            <td>
+              <!-- Show an icon for physical or digital -->
+              <%= game.format === 'Digital' ? '☁️ Digital' : '💿 Physical' %>
+            </td>
             <td><%= game.condition %></td>
             <td>
               <!-- Color the status badge based on progress -->
@@ -54,3 +63,5 @@
     </table>
   </div>
 <% } %>
+
+<%- include('../partials/footer') %>
