@@ -11,15 +11,18 @@
       <%= games.filter(g => g.format === 'Digital').length %> digital
     </p>
   </div>
-  <a href="/games/new" class="btn btn-gs">+ Add Game</a>
+  <% if (user) { %>
+    <a href="/games/new" class="btn btn-gs">+ Add Game</a>
+  <% } else { %>
+    <a href="/login" class="btn btn-outline-light">Log in to add games</a>
+  <% } %>
 </div>
 
 <% if (games.length === 0) { %>
   <!-- Message shown when the collection is empty -->
   <div class="card feature-card p-5 text-center">
-    <h4>Your shelf is empty 📭</h4>
-    <p>Add your first game to get started.</p>
-    <a href="/games/new" class="btn btn-gs mx-auto">Add a Game</a>
+    <h4>The shelf is empty 📭</h4>
+    <p>No games have been added yet.</p>
   </div>
 <% } else { %>
   <!-- Table of all games -->
@@ -41,21 +44,23 @@
           <tr>
             <td class="fw-semibold"><%= game.title %></td>
             <td><span class="badge platform-badge"><%= game.platform %></span></td>
-            <td>
-              <!-- Show an icon for physical or digital -->
-              <%= game.format === 'Digital' ? '☁️ Digital' : '💿 Physical' %>
-            </td>
+            <td><%= game.format === 'Digital' ? '☁️ Digital' : '💿 Physical' %></td>
             <td><%= game.condition %></td>
             <td>
               <!-- Color the status badge based on progress -->
-              <span class="badge <%= game.status === 'Beaten' ? 'bg-success' : game.status === 'Playing' ? 'bg-warning text-dark' : 'bg-secondary' %>">
+              <span class="badge <%= game.status === 'Playing' ? 'bg-warning text-dark' : game.status === 'Backlog' ? 'bg-secondary' : 'bg-success' %>">
                 <%= game.status %>
               </span>
             </td>
             <td>$<%= (game.price || 0).toFixed(2) %></td>
             <td class="text-end">
-              <a href="/games/<%= game._id %>/edit" class="btn btn-sm btn-outline-light">Edit</a>
-              <a href="/games/<%= game._id %>/delete" class="btn btn-sm btn-outline-danger">Delete</a>
+              <% if (user) { %>
+                <!-- Only logged-in users can edit or delete -->
+                <a href="/games/<%= game._id %>/edit" class="btn btn-sm btn-outline-light">Edit</a>
+                <a href="/games/<%= game._id %>/delete" class="btn btn-sm btn-outline-danger">Delete</a>
+              <% } else { %>
+                <small class="text-muted">🔒 Log in to edit</small>
+              <% } %>
             </td>
           </tr>
         <% }) %>

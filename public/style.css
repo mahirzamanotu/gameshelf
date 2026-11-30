@@ -87,3 +87,25 @@
   border-color: var(--gs-accent);
   box-shadow: 0 0 0 0.2rem rgba(124, 77, 255, 0.25);
 }
+
+/* Login page buttons */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+.github-btn {
+  background-color: #24292e;
+  border: 1px solid #444;
+}
+.github-icon {
+  filter: invert(1); /* makes the GitHub logo white */
+}
+
+/* Small round profile picture in the navbar */
+.nav-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}

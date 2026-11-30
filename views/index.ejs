@@ -7,8 +7,12 @@
   <p class="lead mt-3 mb-4">
     Keep track of every game you own, physical or digital, across Nintendo Switch 2, PS5, Xbox and more.
   </p>
-  <a href="/games" class="btn btn-gs btn-lg me-2">View My Collection</a>
-  <a href="/games/new" class="btn btn-outline-light btn-lg">Add a Game</a>
+    <a href="/games" class="btn btn-gs btn-lg me-2">View Collection</a>
+  <% if (user) { %>
+    <a href="/games/new" class="btn btn-outline-light btn-lg">Add a Game</a>
+  <% } else { %>
+    <a href="/login" class="btn btn-outline-light btn-lg">Log In</a>
+  <% } %>
 </section>
 
 <!-- Supported platforms -->

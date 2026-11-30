@@ -1,0 +1,26 @@
+<!-- views/login.ejs -->
+<!-- Login page with Google and GitHub buttons -->
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card feature-card p-5 text-center">
+      <h2 class="fw-bold mb-2">Log In</h2>
+      <p class="text-muted mb-4">Log in to add, edit, or delete games.<br>Anyone can view the collection.</p>
+
+      <!-- Google login button -->
+      <a href="/auth/google" class="btn btn-light btn-lg w-100 mb-3 login-btn">
+        <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="" width="22" class="me-2">
+        Continue with Google
+      </a>
+
+      <!-- GitHub login button -->
+      <a href="/auth/github" class="btn btn-dark btn-lg w-100 login-btn github-btn">
+        <img src="https://www.svgrepo.com/show/512317/github-142.svg" alt="" width="22" class="me-2 github-icon">
+        Continue with GitHub
+      </a>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
