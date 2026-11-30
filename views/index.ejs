@@ -1,0 +1,50 @@
+<!-- views/index.ejs -->
+<!-- Home / splash page -->
+<%- include('partials/header') %>
+
+<section class="hero text-center">
+  <h1 class="display-4 fw-bold">Your Game Collection,<br><span class="text-gs">All in One Shelf.</span></h1>
+  <p class="lead mt-3 mb-4">
+    Keep track of every physical game you own across Nintendo Switch 2, PS5, Xbox and more.
+  </p>
+  <a href="/games" class="btn btn-gs btn-lg me-2">View My Collection</a>
+  <a href="/games/new" class="btn btn-outline-light btn-lg">Add a Game</a>
+</section>
+
+<!-- Supported platforms -->
+<section class="text-center mt-5">
+  <h5 class="text-uppercase text-muted mb-3">Supported Platforms</h5>
+  <span class="badge platform-badge">Nintendo Switch 2</span>
+  <span class="badge platform-badge">Nintendo Switch</span>
+  <span class="badge platform-badge">PS5</span>
+  <span class="badge platform-badge">PS4</span>
+  <span class="badge platform-badge">Xbox Series X|S</span>
+  <span class="badge platform-badge">Xbox One</span>
+</section>
+
+<!-- Feature cards -->
+<section class="row g-4 mt-4">
+  <div class="col-md-4">
+    <div class="card feature-card h-100 p-4 text-center">
+      <h3>📦</h3>
+      <h5>Log Your Games</h5>
+      <p>Add each game with its platform, condition, and price.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card feature-card h-100 p-4 text-center">
+      <h3>🎯</h3>
+      <h5>Track Progress</h5>
+      <p>Mark games as Backlog, Playing, or Beaten.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card feature-card h-100 p-4 text-center">
+      <h3>✏️</h3>
+      <h5>Keep It Updated</h5>
+      <p>Edit or remove games anytime as your shelf changes.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

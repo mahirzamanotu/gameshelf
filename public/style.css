@@ -1,0 +1,65 @@
+/* public/css/style.css */
+/* My own custom styles, added on top of the Bootswatch Darkly theme */
+
+/* Main accent color used across the site */
+:root {
+  --gs-accent: #7c4dff;
+  --gs-accent-hover: #651fff;
+}
+
+/* Navbar with a purple gradient */
+.gs-navbar {
+  background: linear-gradient(90deg, #1a1a2e, #3a1c71);
+}
+
+/* Custom purple button */
+.btn-gs {
+  background-color: var(--gs-accent);
+  color: #fff;
+  border: none;
+}
+.btn-gs:hover {
+  background-color: var(--gs-accent-hover);
+  color: #fff;
+}
+
+/* Purple text highlight */
+.text-gs {
+  color: var(--gs-accent);
+}
+
+/* Big banner on the home page */
+.hero {
+  padding: 80px 20px;
+  border-radius: 16px;
+  background: radial-gradient(circle at top, #2d1b69 0%, #121212 70%);
+}
+
+/* Platform name tags */
+.platform-badge {
+  background-color: #2b2b40;
+  border: 1px solid var(--gs-accent);
+  font-size: 0.95rem;
+  margin: 4px;
+  padding: 8px 14px;
+}
+
+/* Feature cards lift up when hovered */
+.feature-card {
+  background-color: #1e1e2f;
+  border: 1px solid #333;
+  transition: transform 0.2s;
+}
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gs-accent);
+}
+
+/* Footer */
+.gs-footer {
+  background-color: #1a1a2e;
+  color: #aaa;
+}
+.gs-footer a {
+  color: var(--gs-accent);
+}
