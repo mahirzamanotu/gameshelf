@@ -1,0 +1,24 @@
+<!-- views/games/delete.ejs -->
+<!-- DELETE: confirmation message before a game is removed -->
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card feature-card border-danger p-4 text-center">
+      <h2 class="fw-bold text-danger">⚠️ Delete Game?</h2>
+      <p class="lead mt-3">
+        Are you sure you want to delete <strong><%= game.title %></strong>
+        (<%= game.platform %>) from your collection?
+      </p>
+      <p class="text-muted">This cannot be undone.</p>
+
+      <!-- method-override turns this POST into a DELETE -->
+      <form action="/games/<%= game._id %>?_method=DELETE" method="POST">
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="/games" class="btn btn-outline-light">No, Go Back</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

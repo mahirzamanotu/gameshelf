@@ -1,0 +1,56 @@
+<!-- views/games/index.ejs -->
+<!-- READ: public page that lists every game in the collection -->
+<%- include('../partials/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h1 class="fw-bold mb-0">My Collection</h1>
+    <p class="text-muted mb-0"><%= games.length %> game(s) on the shelf</p>
+  </div>
+  <a href="/games/new" class="btn btn-gs">+ Add Game</a>
+</div>
+
+<% if (games.length === 0) { %>
+  <!-- Message shown when the collection is empty -->
+  <div class="card feature-card p-5 text-center">
+    <h4>Your shelf is empty 📭</h4>
+    <p>Add your first game to get started.</p>
+    <a href="/games/new" class="btn btn-gs mx-auto">Add a Game</a>
+  </div>
+<% } else { %>
+  <!-- Table of all games -->
+  <div class="table-responsive">
+    <table class="table table-hover align-middle gs-table">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Platform</th>
+          <th>Condition</th>
+          <th>Status</th>
+          <th>Price</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% games.forEach(game => { %>
+          <tr>
+            <td class="fw-semibold"><%= game.title %></td>
+            <td><span class="badge platform-badge"><%= game.platform %></span></td>
+            <td><%= game.condition %></td>
+            <td>
+              <!-- Color the status badge based on progress -->
+              <span class="badge <%= game.status === 'Beaten' ? 'bg-success' : game.status === 'Playing' ? 'bg-warning text-dark' : 'bg-secondary' %>">
+                <%= game.status %>
+              </span>
+            </td>
+            <td>$<%= (game.price || 0).toFixed(2) %></td>
+            <td class="text-end">
+              <a href="/games/<%= game._id %>/edit" class="btn btn-sm btn-outline-light">Edit</a>
+              <a href="/games/<%= game._id %>/delete" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>

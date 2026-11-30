@@ -1,13 +1,14 @@
 // app.js
 // Main file that starts my GameShelf server.
 
-// Load the secret values from .env 
+// Load the secret values from .env (this must be first)
 require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
 const methodOverride = require('method-override');
 const connectDB = require('./config/db');
+const gameRoutes = require('./routes/games'); // NEW - my game routes
 
 const app = express();
 
@@ -32,6 +33,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.get('/', (req, res) => {
   res.render('index', { title: 'Home' });
 });
+
+// All game pages (list, add, edit, delete)
+app.use('/games', gameRoutes); // NEW
 
 // ----- Start the server -----
 const PORT = process.env.PORT || 3000;

@@ -1,0 +1,20 @@
+<!-- views/games/edit.ejs -->
+<!-- UPDATE: form to edit an existing game -->
+<%- include('../partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card feature-card p-4">
+      <h2 class="fw-bold mb-4">Edit Game</h2>
+
+      <!-- HTML forms can't send PUT, so method-override turns this POST into a PUT -->
+      <form action="/games/<%= game._id %>?_method=PUT" method="POST">
+        <%- include('../partials/gameForm') %>
+        <button type="submit" class="btn btn-gs">Update Game</button>
+        <a href="/games" class="btn btn-outline-light">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
